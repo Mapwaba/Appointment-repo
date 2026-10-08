@@ -32,6 +32,8 @@ The API only accepts browser calls from the origins it knows about. In Render, g
 
 Use the real URLs if Vercel gave a project a different one. Also update `Frontend__PatientBaseUrl` on the Render **payment** service to the Patient URL. Then redeploy the Render services.
 
+To serve the apps from your own domain (`landadoc.cd`, `doctor.landadoc.cd`, `admin.landadoc.cd`) instead of `vercel.app`, follow [CUSTOM-DOMAIN.md](CUSTOM-DOMAIN.md).
+
 ## Redeploying
 
 Every push to `main` rebuilds all three projects. To rebuild only the app that changed, go to each Vercel project's **Settings → Git → Ignored Build Step** and use:
