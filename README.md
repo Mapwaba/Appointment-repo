@@ -34,7 +34,7 @@ Open `LandaDoc.Frontend.sln` to work on all three in Visual Studio. Local API ad
 
 ## Deploying
 
-- **Vercel (connects to the Render API):** see [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md). You create one Vercel project per app, all from this repo.
+- **Vercel (connects to the API on Railway):** see [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md). You create one Vercel project per app, all from this repo.
 - **Self-hosted (Docker + nginx):** build any app with `docker/Dockerfile.wasm`, for example:
   `docker build -f docker/Dockerfile.wasm --build-arg PROJECT_PATH=src/Frontend/Patient/LandaDoc.Patient.csproj -t landadoc-patient .`
   This uses each app's `wwwroot/appsettings.Production.json`, which points at `https://api.landadoc.fr`.

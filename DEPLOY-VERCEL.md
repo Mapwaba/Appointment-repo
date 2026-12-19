@@ -1,6 +1,6 @@
 # Deploying the frontends to Vercel
 
-The three apps deploy as **three Vercel projects from this one repo**. Each project uses a different Root Directory. They all call the API on Render, so set that up first by following `DEPLOY-RENDER.md` in [Medical-api-repo](https://github.com/Mapwaba/Medical-api-repo).
+The three apps deploy as **three Vercel projects from this one repo**. Each project uses a different Root Directory. They all call the API on Railway (`*.api.landadoc.fr`), so set that up first by following [DEPLOY-RAILWAY.md](https://github.com/Mapwaba/Medical-api-repo/blob/main/DEPLOY-RAILWAY.md) in Medical-api-repo.
 
 ## Create the three projects
 
@@ -18,11 +18,11 @@ For each project:
 - Keep **Include files outside the root directory** turned on (it's the default). The build needs `src/Frontend/LandaDoc.Frontend.Shared`, `src/LandaDoc.Shared` and `deploy/`.
 - Click **Deploy**.
 
-The build script [deploy/vercel/build.sh](deploy/vercel/build.sh) runs for each app. It installs the .NET 9 SDK (about a minute), publishes the app, and replaces `appsettings.Production.json` with [deploy/vercel/appsettings.Production.json](deploy/vercel/appsettings.Production.json). That file holds the Render API URLs.
+The build script [deploy/vercel/build.sh](deploy/vercel/build.sh) runs for each app. It installs the .NET 9 SDK (about a minute), publishes the app, and replaces `appsettings.Production.json` with [deploy/vercel/appsettings.Production.json](deploy/vercel/appsettings.Production.json). That file holds the API addresses (`https://<service>.api.landadoc.fr/`).
 
 ## Connect the apps to the API
 
-The API only accepts browser calls from the origins it knows about. In Render, go to **Environment Groups → landadoc-shared** and set:
+The API only accepts browser calls from the origins it knows about. The `landadoc.fr` addresses are built into the backend. For the `vercel.app` ones, each Railway service has these variables (part of the common block in DEPLOY-RAILWAY.md):
 
 | Key | Value |
 |---|---|
@@ -30,9 +30,9 @@ The API only accepts browser calls from the origins it knows about. In Render, g
 | `Cors__AllowedOrigins__1` | `https://landadoc-doctor.vercel.app` |
 | `Cors__AllowedOrigins__2` | `https://landadoc-admin.vercel.app` |
 
-Use the real URLs if Vercel gave a project a different one. Also update `Frontend__PatientBaseUrl` on the Render **payment** service to the Patient URL. Then redeploy the Render services.
+Use the real URLs if Vercel gave a project a different one. `Frontend__PatientBaseUrl` on the Railway **landadoc-payment** service is `https://www.landadoc.fr`, where Stripe sends patients back after they pay.
 
-To serve the apps from your own domain (`landadoc.cd`, `doctor.landadoc.cd`, `admin.landadoc.cd`) instead of `vercel.app`, follow [CUSTOM-DOMAIN.md](CUSTOM-DOMAIN.md).
+The apps are also served from LandaDoc's own domain (`www.landadoc.fr`, `doctor.landadoc.fr`, `admin.landadoc.fr`); see [CUSTOM-DOMAIN.md](CUSTOM-DOMAIN.md).
 
 ## Redeploying
 
